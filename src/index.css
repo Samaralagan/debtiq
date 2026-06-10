@@ -1,0 +1,250 @@
+/* Google Fonts moved to index.html to avoid @import blocking */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Teknorit Design System - VS Code & Developer Aesthetic */
+
+@layer base {
+  :root {
+    /* Base Colors - Dark Theme (VS Code inspired) */
+    --background: 200 24% 10%;  /* #1B262C */
+    --foreground: 199 100% 88%; /* #BBE1FA */
+
+    --card: 200 22% 14%;
+    --card-foreground: 199 100% 88%;
+
+    --popover: 200 24% 10%;
+    --popover-foreground: 199 100% 88%;
+
+    /* Primary - Electric Blue Highlight */
+    --primary: 200 56% 38%;  /* #3282B8 */
+    --primary-foreground: 199 100% 88%;
+    --primary-glow: 200 56% 50%;
+
+    /* Secondary - Deep Ocean Accent */
+    --secondary: 200 76% 19%; /* #0F4C75 */
+    --secondary-foreground: 199 100% 88%;
+
+    /* Muted - Subtle Backgrounds */
+    --muted: 200 22% 16%;
+    --muted-foreground: 199 30% 65%;
+
+    /* Accent - Interactive Elements */
+    --accent: 200 56% 38%;
+    --accent-foreground: 199 100% 88%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 199 100% 88%;
+
+    /* Borders & Inputs */
+    --border: 200 22% 20%;
+    --input: 200 22% 16%;
+    --ring: 200 56% 50%;
+
+    --radius: 0.75rem;
+
+    /* VS Code Syntax Colors */
+    --syntax-keyword: 199 88% 68%;
+    --syntax-string: 142 70% 60%;
+    --syntax-function: 48 96% 62%;
+    --syntax-comment: 199 30% 50%;
+    --syntax-variable: 199 100% 88%;
+
+    /* Special Effects */
+    --glow-primary: 200 56% 38% / 0.5;
+    --glow-accent: 200 56% 50% / 0.3;
+    --shadow-soft: 0 10px 40px -15px hsl(200 56% 38% / 0.4);
+    --shadow-glow: 0 0 60px hsl(200 56% 50% / 0.5);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200 76% 19%), hsl(200 56% 38%));
+    --gradient-hero: linear-gradient(180deg, hsl(200 24% 10% / 0.95), hsl(200 24% 10%));
+    --gradient-card: linear-gradient(135deg, hsl(200 22% 14% / 0.6), hsl(200 22% 16% / 0.8));
+    --gradient-glass: linear-gradient(135deg, hsl(200 22% 16% / 0.3), hsl(200 22% 14% / 0.1));
+
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  code, pre, .code-font {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  /* VS Code Window Controls */
+  .vscode-controls {
+    @apply flex gap-2;
+  }
+  
+  .vscode-control {
+    @apply w-3 h-3 rounded-full transition-all duration-300;
+  }
+  
+  .vscode-control.red {
+    @apply bg-red-500 hover:bg-red-400;
+  }
+  
+  .vscode-control.yellow {
+    @apply bg-yellow-500 hover:bg-yellow-400;
+  }
+  
+  .vscode-control.green {
+    @apply bg-green-500 hover:bg-green-400;
+  }
+
+  /* VS Code Tab Styling */
+  .vscode-tab {
+    @apply relative px-4 py-2 bg-card/50 border-l border-border/50 
+           hover:bg-card/70 transition-all duration-300 cursor-pointer;
+  }
+  
+  .vscode-tab.active {
+    @apply bg-card border-t-2 border-t-primary;
+  }
+
+  /* Syntax Highlighting Effects */
+  .syntax-keyword {
+    @apply text-[hsl(var(--syntax-keyword))];
+  }
+  
+  .syntax-string {
+    @apply text-[hsl(var(--syntax-string))];
+  }
+  
+  .syntax-function {
+    @apply text-[hsl(var(--syntax-function))];
+  }
+  
+  .syntax-comment {
+    @apply text-[hsl(var(--syntax-comment))];
+  }
+
+  /* Glowing Effects */
+  .glow-primary {
+    box-shadow: 0 0 20px hsl(var(--glow-primary)),
+                0 0 40px hsl(var(--glow-primary)),
+                inset 0 0 10px hsl(var(--glow-primary));
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 15px hsl(var(--glow-accent)),
+                0 0 30px hsl(var(--glow-accent));
+  }
+
+  /* Glass Morphism */
+  .glass-card {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(12px);
+    @apply border border-border/30;
+  }
+
+  /* Terminal Styling */
+  .terminal-text::before {
+    content: '> ';
+    @apply text-primary;
+  }
+
+  /* Code Editor Card */
+  .editor-card {
+    @apply relative rounded-lg overflow-hidden bg-gradient-to-br from-card/60 to-card/80
+           border-2 border-[#00F0FF]/40 backdrop-blur-sm;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+  }
+
+  /* Hover Scale Effect */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-glow)];
+  }
+
+  /* Typing Cursor Animation */
+  .typing-cursor::after {
+    content: '|';
+    @apply animate-pulse text-primary;
+  }
+
+  /* Performance Optimizations */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Performance Utilities */
+  .will-change-transform {
+    will-change: transform;
+  }
+
+  .will-change-opacity {
+    will-change: opacity;
+  }
+
+  .hardware-accelerate {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
+
+  /* Lightweight star twinkle animation */
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .animate-twinkle {
+    animation: twinkle ease-in-out infinite;
+  }
+
+  /* Glow pulse animation */
+  @keyframes glow-pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
